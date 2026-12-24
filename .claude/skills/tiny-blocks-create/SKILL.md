@@ -1,6 +1,6 @@
 ---
 name: tiny-blocks-create
-description: Scaffold a new PHP library for the tiny-blocks ecosystem, or restore a single canonical config/repository file (composer.json, phpcs.xml, phpunit.xml, phpstan.neon.dist, infection.json.dist, .editorconfig, .gitattributes, .gitignore, Makefile, the CI workflow, SECURITY.md, the issue templates, the PR template, the Copilot instructions) to its standard shape. Use this skill whenever the user asks to create, bootstrap, set up, or initialize a new tiny-blocks library, to add the standard config/tooling files to a repository, or to fix/regenerate any of those files to match the ecosystem standard, even if they only mention one file by name. This skill owns the canonical bodies of those files. Do not hand-write them from memory.
+description: Scaffold a new PHP library for the tiny-blocks ecosystem, or restore a single canonical config/repository file (composer.json, phpcs.xml, phpunit.xml, phpstan.neon.dist, infection.json.dist, .editorconfig, .gitattributes, .gitignore, Makefile, the CI workflow, the auto-assign workflow, the Dependabot config, SECURITY.md, the issue templates, the PR template, the Copilot instructions) to its standard shape. Use this skill whenever the user asks to create, bootstrap, set up, or initialize a new tiny-blocks library, to add the standard config/tooling files to a repository, or to fix/regenerate any of those files to match the ecosystem standard, even if they only mention one file by name. This skill owns the canonical bodies of those files. Do not hand-write them from memory.
 ---
 
 # tiny-blocks library scaffolding
@@ -38,6 +38,8 @@ Copy each asset to the path on the right, relative to the repository root.
 | `config/.gitattributes`                    | `.gitattributes`                            | no           |
 | `config/.gitignore`                        | `.gitignore`                                | no           |
 | `config/Makefile`                          | `Makefile`                                  | no           |
+| `github/dependabot.yml`                    | `.github/dependabot.yml`                    | no           |
+| `github/workflows/auto-assign.yml`         | `.github/workflows/auto-assign.yml`         | no           |
 | `github/workflows/ci.yml`                  | `.github/workflows/ci.yml`                  | no           |
 | `github/workflows/notify-site.yml`         | `.github/workflows/notify-site.yml`         | no           |
 | `github/ISSUE_TEMPLATE/bug_report.md`      | `.github/ISSUE_TEMPLATE/bug_report.md`      | no           |
