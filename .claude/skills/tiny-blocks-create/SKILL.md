@@ -61,7 +61,8 @@ Two assets carry placeholders. Substitute every occurrence.
 
 `<lib-name>` appears in `composer.json` (`name`, `homepage`, `support`) and in `SECURITY.md`
 (advisory URL). `<LibName>` appears only in `composer.json` (`autoload` / `autoload-dev` PSR-4
-prefixes). The first `keywords` entry is always `tiny-blocks`. The topic tokens follow.
+prefixes). The `keywords` always contain `php`, `open-source`, and `tiny-blocks`. Add the topic tokens and
+order the list by length, then alphabetically. Set the same list as the topics of the GitHub repository.
 
 ## Full scaffold steps
 
@@ -78,7 +79,7 @@ prefixes). The first `keywords` entry is always `tiny-blocks`. The topic tokens 
 4. Author the files this skill does **not** carry, following the rules:
    - `README.md`: follow `php-library-documentation.md` (title, license badge, TOC, the fixed
      section order, code-example rules).
-   - `LICENSE`: MIT, attributed to the author in `composer.json`.
+   - `LICENSE`: MIT, with the line `Copyright (c) <current year> Tiny Blocks`.
    - Initial `src/` and `tests/`: follow `php-library-architecture.md`,
      `php-library-code-style.md`, `php-library-modeling.md`, and `php-library-testing.md`.
 5. Register the new library in the documentation site: add it to `CATALOG` in
