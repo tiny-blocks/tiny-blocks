@@ -53,9 +53,17 @@ outputting.
     (`### 01.`, `### 02.`).
 12. FAQ bibliographic citations use the format
     `> Author, *Title* (Publisher, Year), Chapter X, "Section Name".`
-13. License and Contributing sections each follow the canonical one-line template.
+13. License and Contributing sections each follow the canonical one-line template. The library name
+    in the License section is bold.
 14. The repository contains the required non-README files listed in "Required repository files",
     each matching its canonical asset in the `tiny-blocks-create` skill.
+15. The README describes only what the library does today. It never mentions an earlier version, an
+    upgrade, or a change of behavior. No `UPGRADE.md` or `CHANGELOG.md` exists. What changed in a
+    release goes in its release notes.
+16. The README is succinct: one short runnable example per capability, then only the limits,
+    defaults, exceptions, and security facts that the reader needs. No benchmark numbers, no
+    comparison with other libraries, no HTML anchors, and no justification of the design outside the FAQ.
+17. Every self-contained example was run, and the results shown in its comments are the real ones.
 
 ## README
 
@@ -173,7 +181,7 @@ citations stack as separate blockquote lines.
 ```markdown
 ## License
 
-<LibName> is licensed under [MIT](LICENSE).
+**<LibName>** is licensed under [MIT](LICENSE).
 ```
 
 ```markdown
@@ -192,9 +200,10 @@ Column layout is chosen per case. No fixed column set is mandated.
 ## Required repository files
 
 In addition to the README, every library repository contains the files below. Their canonical
-bodies are the drop-in assets in the `tiny-blocks-create` skill. This rule only asserts they
-must exist and match those assets.
+bodies are the drop-in assets in the `tiny-blocks-create` skill, except `LICENSE`, which has no asset.
+This rule only asserts they must exist and match those assets.
 
+- `LICENSE`: MIT, with the line `Copyright (c) <current year> Tiny Blocks`. A single year, not a range.
 - `SECURITY.md`: security policy (supported versions, private reporting via GitHub Security
   Advisories). `<lib-name>` is substituted.
 - `.github/ISSUE_TEMPLATE/bug_report.md`: bug report template (`labels: bug`).

@@ -45,9 +45,11 @@ revise before outputting.
    asset. To bump, update the asset first, then the repo.
 4. `composer.json` `description` is a single short sentence. Multi-sentence prose belongs in the
    README Overview, not in Composer metadata.
-5. `composer.json` includes a `keywords` array that contains `"tiny-blocks"`. Its position in
-   the array is not constrained. The remaining entries are topic tokens derived from the
-   library's purpose (`psr-7`, `http-client`, `event-sourcing`, etc.).
+5. `composer.json` includes a `keywords` array that contains `"php"`, `"open-source"`, and
+   `"tiny-blocks"`. The remaining entries are the terms people search for when they need the
+   library (`psr-7`, `http-client`, `event-sourcing`, etc.). The topics of the GitHub repository
+   are exactly the same list, so it has at most 20 entries, in lowercase with hyphens. Entries are
+   ordered by length, then alphabetically.
 6. `phpcs.xml` references the `PSR12` ruleset plus curated Squiz, Generic, PSR2, and
    `SlevomatCodingStandard` sniffs that mechanically enforce the library's structural and
    type-hint conventions (class member order, alphabetically sorted and used-only imports, strict

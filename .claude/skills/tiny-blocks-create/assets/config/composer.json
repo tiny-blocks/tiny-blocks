@@ -4,9 +4,11 @@
     "license": "MIT",
     "type": "library",
     "keywords": [
-        "tiny-blocks",
+        "php",
         "<topic-1>",
-        "<topic-2>"
+        "<topic-2>",
+        "open-source",
+        "tiny-blocks"
     ],
     "authors": [
         {
