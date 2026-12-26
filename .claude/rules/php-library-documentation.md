@@ -36,8 +36,8 @@ outputting.
    single `* [FAQ](#faq)` line regardless of how many questions it contains.
 5. Sections appear in the canonical order: Overview, Installation, How to use, FAQ (optional),
    License, Contributing.
-6. FAQ exists only when there are genuine points of confusion or unusual design decisions. Skip
-   it entirely when not needed.
+6. FAQ exists only for important doubts and for the choice or explanation of an approach, with about
+   five questions at most. Skip it entirely when not needed.
 7. **Self-contained code examples** are blocks that include any of: a `use` statement, a
    `class`/`enum`/`interface`/`trait`/`function` declaration, or more than 3 lines of executable
    code. Self-contained blocks open with `<?php`, a blank line, `declare(strict_types=1);`, and
@@ -48,7 +48,7 @@ outputting.
    Multi-line comments use consecutive `#` lines, all aligned at the same indentation level.
    `//` and `/* */` are not used in examples.
 10. Tables are used for structured data such as constructor parameter lists, builder method
-    catalogs, configuration options, or complexity tables. Column layout is chosen per case.
+    catalogs, or configuration options. Column layout is chosen per case.
 11. FAQ entries use the heading format `### NN. <Question>?` with zero-padded numbering
     (`### 01.`, `### 02.`).
 12. FAQ bibliographic citations use the format
@@ -60,10 +60,13 @@ outputting.
 15. The README describes only what the library does today. It never mentions an earlier version, an
     upgrade, or a change of behavior. No `UPGRADE.md` or `CHANGELOG.md` exists. What changed in a
     release goes in its release notes.
-16. The README is succinct: one short runnable example per capability, then only the limits,
-    defaults, exceptions, and security facts that the reader needs. No benchmark numbers, no
-    comparison with other libraries, no HTML anchors, and no justification of the design outside the FAQ.
-17. Every self-contained example was run, and the results shown in its comments are the real ones.
+16. "How to use" groups the features by topic (H3) and explains every public method and option (H4),
+    as described in "How to use" below. Nothing a user can call is left without an explanation.
+17. Each exception is explained in the method that raises it. There is no Exceptions topic.
+18. The README is succinct: it says each thing once, and links instead of repeating. No benchmark
+    numbers, no complexity tables, no comparison with other libraries, no HTML anchors, and no
+    justification of the design outside the FAQ.
+19. Every example was run, fragments included, and the results shown in the comments are the real ones.
 
 ## README
 
@@ -75,10 +78,10 @@ The README follows a fixed section order:
    philosophy. Cross-references to related `tiny-blocks` libraries belong here.
 2. **Installation**. Composer command in a code block, with no surrounding prose unless strictly
    necessary.
-3. **How to use**. Runnable examples covering the primary use cases. Each subsection demonstrates
-   one capability with a heading and a self-contained code block.
-4. **FAQ** (optional). Numbered questions that address real points of confusion or unusual design
-   decisions.
+3. **How to use**. One complete example of the main use, then the features grouped by topic, each
+   method explained. See "How to use" below.
+4. **FAQ** (optional). Numbered questions about important doubts and about the choice or explanation
+   of an approach.
 5. **License**. One-line link to the `LICENSE` file.
 6. **Contributing**. One-line link to the centralized `CONTRIBUTING.md` in
    `tiny-blocks/.github`.
@@ -116,6 +119,40 @@ from the document appears, with one exception: the FAQ is represented by a singl
 
 Use the third level whenever the document has H4 headings. The TOC mirrors the document structure
 exactly.
+
+### How to use
+
+The section opens with one or two sentences and one complete example of the main use, start to end.
+
+**Each H3 is a topic**: a group of related features, named with one or two words where possible
+(`Creating`, `Reading`, `Comparing`). At most two sentences below it say what is common to the group.
+
+**Each H4 is one public method, option, or capability**, named after the method when it is one
+(`#### slice`). Two methods that only make sense together may share a heading
+(`#### first and last`). Accessors that only return a value, enum cases, and long families of similar
+options go together in one table under a single H4. In middleware libraries, each configuration
+option is an H4.
+
+An H4 holds, in this order, only what applies:
+
+1. One or two sentences on what it does, and when to use it if that is not obvious.
+2. A short example with its real result in a `#` comment. Prefer an inline fragment that uses names
+   already imported by the main example.
+3. A table, when there are options or cases.
+4. The default, limit, or surprise that prevents a mistake. Use bold only when ignoring it loses data
+   or opens a security hole.
+5. "Raises `Name` when ..." for every exception it raises. The full namespace appears the first time
+   that namespace is mentioned. An exception raised by a whole group is explained once, in the H3.
+
+```markdown
+### Reading
+
+#### first and last
+
+Return the first and the last element, or the given default when the collection is empty.
+
+...
+```
 
 ### Code examples
 
@@ -194,7 +231,7 @@ contribute to the project.
 ## Structured data
 
 Tables are preferred to prose for any structured information: constructor parameter lists,
-builder method catalogs, default value tables, complexity tables, and configuration matrices.
+builder method catalogs, default value tables, and configuration matrices.
 Column layout is chosen per case. No fixed column set is mandated.
 
 ## Required repository files
