@@ -1,6 +1,6 @@
 ---
 name: commit-message
-description: Generate a git commit message in the tiny-blocks Conventional Commits format (type-prefixed, imperative, capitalized, period-terminated, no scopes). Use this skill whenever the user asks you to write, draft, suggest, or fix a commit message, or whenever you are about to propose commit text for staged changes, even if they do not say the words "conventional commits". Commit messages are produced on request only and are never generated automatically as part of another task.
+description: Generate a git commit message in the tiny-blocks Conventional Commits format (type-prefixed, imperative, capitalized, period-terminated, no scopes). Use this skill whenever the user asks you to write, draft, suggest, or fix a commit message, or whenever you are about to propose commit text for staged changes, even if they do not say the words "conventional commits". Use it as well for the title of a pull request, which becomes the subject of the squash commit. Commit messages are produced on request only and are never generated automatically as part of another task.
 ---
 
 # Commit message
@@ -117,3 +117,22 @@ Prefer one logical change per commit. Refactor commits never modify behavior. Wh
 multiple types of change, produce multiple commits in order: `refactor` first, then `feat` or
 `fix` on top. When the staged diff mixes types, say so and propose the split rather than forcing
 one message over an incoherent change set.
+
+## Pull request titles
+
+Every pull request is squashed. Its title becomes the subject of the commit on `main`, followed by
+the pull request number that GitHub appends, and the commit has no body. The format depends on the
+repository:
+
+- **Libraries**: `Release/<version>`, with no type and no final period. This holds for every change,
+  documentation included. Example: `Release/9.1.0`, which lands as `Release/9.1.0 (#27)`.
+- **`tiny-blocks`**: the description alone, with no type. Example:
+  `Add uuid to the catalog and refresh two descriptions.`
+- **`tiny-blocks.github.io`**: the same format as a commit message. Example:
+  `feat: Add uuid to the catalog of libraries.`
+
+A library takes one pull request per release. A small change, such as a line in the README, waits for
+the next release instead of landing on its own. Pull requests opened by Dependabot keep the title
+they come with.
+
+The commits inside the branch still follow the format of this skill.
