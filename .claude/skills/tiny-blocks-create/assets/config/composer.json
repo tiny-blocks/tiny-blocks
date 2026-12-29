@@ -16,7 +16,7 @@
             "homepage": "https://github.com/gustavofreze"
         }
     ],
-    "homepage": "https://github.com/tiny-blocks/<lib-name>",
+    "homepage": "https://tiny-blocks.github.io/<lib-name>/",
     "support": {
         "issues": "https://github.com/tiny-blocks/<lib-name>/issues",
         "source": "https://github.com/tiny-blocks/<lib-name>"

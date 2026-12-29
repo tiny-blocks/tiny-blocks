@@ -43,8 +43,9 @@ revise before outputting.
    sniffs register with phpcs. `require-dev` may add libraries the tests need on top of those six.
    The asset's caret ranges are the canonical floor, and the repo `composer.json` matches the
    asset. To bump, update the asset first, then the repo.
-4. `composer.json` `description` is a single short sentence. Multi-sentence prose belongs in the
-   README Overview, not in Composer metadata.
+4. `composer.json` `homepage` is the page of the library on the documentation site,
+   `https://tiny-blocks.github.io/<lib-name>/`. Its `description` is a single short sentence.
+   Multi-sentence prose belongs in the README Overview, not in Composer metadata.
 5. `composer.json` includes a `keywords` array that contains `"php"`, `"open-source"`, and
    `"tiny-blocks"`. The remaining entries are the terms people search for when they need the
    library (`psr-7`, `http-client`, `event-sourcing`, etc.). The topics of the GitHub repository
