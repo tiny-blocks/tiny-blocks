@@ -67,6 +67,7 @@ outputting.
     numbers, no complexity tables, no comparison with other libraries, no HTML anchors, and no
     justification of the design outside the FAQ.
 19. Every example was run, fragments included, and the results shown in the comments are the real ones.
+20. The last paragraph of the Overview is the link to the page of the library on the documentation site.
 
 ## README
 
@@ -75,7 +76,8 @@ outputting.
 The README follows a fixed section order:
 
 1. **Overview**. One or more paragraphs explaining the problem the library solves and its design
-   philosophy. Cross-references to related `tiny-blocks` libraries belong here.
+   philosophy. Cross-references to related `tiny-blocks` libraries belong here. It ends with the
+   documentation link. See "Documentation link" below.
 2. **Installation**. Composer command in a code block, with no surrounding prose unless strictly
    necessary.
 3. **How to use**. One complete example of the main use, then the features grouped by topic, each
@@ -98,6 +100,15 @@ The first line is `# <LibName>` followed by a blank line and the license badge:
 
 Replace `<lib-name>` with the library's repository name. The badge is the only badge in the
 document.
+
+### Documentation link
+
+The last paragraph of the Overview, right before Installation, links the page of the library on the
+documentation site. The `homepage` of `composer.json` is the same address.
+
+```markdown
+Documentation: [tiny-blocks.github.io/<lib-name>](https://tiny-blocks.github.io/<lib-name>/)
+```
 
 ### Table of contents
 
