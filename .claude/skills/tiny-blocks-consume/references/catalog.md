@@ -18,15 +18,16 @@ and public PHPDoc under vendor/tiny-blocks/<name>/.
 - `tiny-blocks/encoder`: Encodes and decodes arbitrary strings to and from Base62 for PHP.
 - `tiny-blocks/environment-variable`: Provides a type-safe environment variable reader for PHP, with strict integer and
   boolean conversion.
-- `tiny-blocks/http`: Implements PSR-7, PSR-15, PSR-17 and PSR-18 HTTP primitives for PHP, with a fluent response
-  builder, cookies, cache control, and a PSR-18 client facade.
+- `tiny-blocks/http`: Typed HTTP for PHP on top of PSR-7 and PSR-18, with a fluent response builder, cookies, cache
+  control, and a client with retries, redirects, and typed failures.
 - `tiny-blocks/http-correlation-id`: Ensures every HTTP request has a correlation identifier propagated through
   requests, responses, and logs.
 - `tiny-blocks/http-error-handler`: PSR-15 error handler that maps thrown exceptions to structured JSON error responses
   with optional logging.
 - `tiny-blocks/http-health-check`: PSR-15 liveness and readiness request handlers with configurable health checks for
   HTTP services.
-- `tiny-blocks/http-logging`: PSR-15 middleware that logs HTTP request and response metadata with request duration.
+- `tiny-blocks/http-logging`: PSR-15 middleware that logs each HTTP request and its response, with the status, the
+  duration, the query, and the body up to a limit.
 - `tiny-blocks/http-query`: Typed, framework-independent toolkit for HTTP collection queries (RSQL filtering, sorting,
   and offset and cursor pagination) that never touches a data store.
 - `tiny-blocks/ksuid`: Generates and inspects K-Sortable Unique Identifiers for PHP, globally unique and ordered by
@@ -40,4 +41,5 @@ and public PHPDoc under vendor/tiny-blocks/<name>/.
   with aggregate state through Doctrine DBAL.
 - `tiny-blocks/time`: Models time as immutable value objects for PHP: instants, durations, periods, timezones, and
   time-of-day, all UTC-normalized.
+- `tiny-blocks/uuid`: Immutable value objects for UUIDs, one type for each version, following RFC 9562.
 - `tiny-blocks/value-object`: Defines the default behavior contract for PHP value objects with structural equality.
