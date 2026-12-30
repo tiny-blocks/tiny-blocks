@@ -25,11 +25,11 @@
         "php": "^8.5"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.54",
+        "ergebnis/composer-normalize": "^2.59",
         "infection/infection": "^0.35",
         "phpstan/phpstan": "^2.4",
-        "phpunit/phpunit": "^13.4",
-        "slevomat/coding-standard": "^8.31",
+        "phpunit/phpunit": "^13.5",
+        "slevomat/coding-standard": "^8.32",
         "squizlabs/php_codesniffer": "^4.0"
     },
     "minimum-stability": "stable",
