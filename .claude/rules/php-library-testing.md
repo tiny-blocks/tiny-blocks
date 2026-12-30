@@ -368,5 +368,5 @@ configuration, and mutant suppression remain prohibited without exception. The i
 element is killed or covered honestly through reflection, not excluded from the metric. The
 burden is on demonstrating irreducibility: if the line or mutation can be reached through the
 public API, or if a proportionate refactor would expose it without harming the design, this
-exception does not apply and the public-API test is required. White-box access is never a
+exception does not apply, and the public-API test is required. White-box access is never a
 convenience and never the first resort.
