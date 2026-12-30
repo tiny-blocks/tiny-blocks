@@ -405,7 +405,7 @@ free-form one-line summary in domain terms.
 | `apply*`, `merge*`, `add*`, and other side-effect-free operations       | One-line summary in domain terms describing the operation.                     |
 
 The patterns are mandatory when applicable. They make summary lines mechanical: substitute
-`{ClassName}` and `{field}` and the summary is complete. No per-method intent decision is
+`{ClassName}` and `{field}`, and the summary is complete. No per-method intent decision is
 required. Volume is never a reason to skip the summary. Many methods just mean applying the
 template many times.
 
