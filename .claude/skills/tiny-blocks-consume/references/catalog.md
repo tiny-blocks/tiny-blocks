@@ -30,6 +30,8 @@ and public PHPDoc under vendor/tiny-blocks/<name>/.
   duration, the query, and the body up to a limit.
 - `tiny-blocks/http-query`: Typed, framework-independent toolkit for HTTP collection queries (RSQL filtering, sorting,
   and offset and cursor pagination) that never touches a data store.
+- `tiny-blocks/id-number`: Immutable value objects for PHP that validate, format, and mask the identification numbers of
+  people and companies, organized by issuing country.
 - `tiny-blocks/ksuid`: Generates and inspects K-Sortable Unique Identifiers for PHP, globally unique and ordered by
   creation time.
 - `tiny-blocks/logger`: Emits PSR-3 structured logs for PHP, with correlation tracking, a severity threshold,
@@ -37,6 +39,8 @@ and public PHPDoc under vendor/tiny-blocks/<name>/.
 - `tiny-blocks/mapper`: Maps PHP objects to and from arrays, JSON, and iterables through reflection and pluggable
   strategies.
 - `tiny-blocks/math`: Arbitrary-precision numbers for PHP, where arithmetic is exact and rounding is explicit.
+- `tiny-blocks/money`: Immutable money for PHP, with exact arithmetic, explicit rounding, and amounts that always fit
+  the currency.
 - `tiny-blocks/outbox`: Write-side adapter for the Transactional Outbox pattern that persists domain events atomically
   with aggregate state through Doctrine DBAL.
 - `tiny-blocks/time`: Models time as immutable value objects for PHP: instants, durations, periods, timezones, and
