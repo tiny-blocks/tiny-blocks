@@ -21,7 +21,9 @@ outputting.
    meaning.
 2. The `src/` root contains only interfaces, extension points, public enums, thin orchestration
    classes, and primary implementations or façades. Substantial logic (algorithms, state machines,
-   I/O) lives in `src/Internal/`, never at the root.
+   I/O) lives in `src/Internal/`, never at the root. A public method orchestrates: it creates, asks,
+   and returns. A guard, a ternary, or a `match` over an enum is fine. A loop, nested branches, parsing,
+   or a calculation goes to a collaborator in `src/Internal/`.
 3. `src/Internal/` is implementation detail and not part of the public API. Breaking changes
    inside `src/Internal/` are not semver-breaking.
 4. Consumers must not reference, extend, or depend on any type inside `src/Internal/`. The

@@ -60,7 +60,8 @@ outputting.
     release goes in its release notes.
 16. In "How to use", every H3 is the exact name of a public class, interface, trait, or enum, and every
     H4 is exactly one method, written `ClassName::methodName`. No topic titles, no title that joins two
-    methods, no other kind of heading. Every public method a user can call has its own H4.
+    methods, no other kind of heading. Every public method a user can call has its own H4, and every H4
+    has a code example.
 17. Each exception is explained in the method that raises it. There is no Exceptions topic.
 18. The README is succinct: it says each thing once, and links instead of repeating. No benchmark
     numbers, no complexity tables, no comparison with other libraries, no HTML anchors, and no
@@ -145,7 +146,7 @@ instance methods alike. Two methods never share a heading, and a method is never
 table. The order is the same in every class: the methods that create, that configure or operate, that
 read, that compare, and that convert.
 
-An H4 holds, in this order, only what applies:
+An H4 always holds items 1 and 2, and the others only when they apply, in this order:
 
 1. One sentence that starts with a verb and says what the method does ("Returns ...", "Creates ...",
    "Tells whether ..."). A second one says when to use it, if that is not obvious.
