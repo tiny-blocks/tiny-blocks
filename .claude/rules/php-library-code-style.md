@@ -123,10 +123,9 @@ Verify every item before producing any PHP code. If any item fails, revise befor
     `createLazyFrom` when elements are consumed once. Raw arrays are acceptable only for primitive
     configuration data, variadic pass-through, and interop at system boundaries. See "Collection
     usage" for the full rule and example.
-13. No private methods exist except for private constructors in factory patterns, methods inside
-    `src/Internal/` (implementation detail by definition, where the namespace is the abstraction
-    boundary), and `setUp` or `tearDown` overrides in PHPUnit test classes. Outside these cases,
-    inline trivial logic at the call site or extract it to a collaborator or value object.
+13. No private methods exist, in `src/Internal/` too, except for private constructors in factory
+    patterns and `setUp` or `tearDown` overrides in PHPUnit test classes. Inline trivial logic at the
+    call site or extract it to a collaborator or value object that owns it.
 14. No logic is duplicated across two or more places (DRY). See "Duplication" for the resolution
     under the inheritance and private-method constraints.
 15. No abstraction exists without real duplication or isolation need (KISS).
@@ -187,6 +186,8 @@ Verify every item before producing any PHP code. If any item fails, revise befor
     a predicate or vocabulary method, called at the site instead of comparing the case. Behavior
     that depends on a collaborator's state lives on that collaborator. See "Polymorphism and
     tell-don't-ask".
+27. No annotation addressed to a tool exists in `src/` or `tests/` (`@phpstan-*`, `@psalm-*`,
+    `@noinspection`). What PHPStan cannot follow goes in `ignoreErrors` of `phpstan.neon.dist`.
 
 ## Naming
 
@@ -341,18 +342,18 @@ The prohibitions above apply to **every form of PHPDoc** in the prohibited scope
 method-level docblocks, property-level docblocks, inline `@var` annotations on local variables,
 and PHPDoc blocks placed above anonymous functions or closures inside method bodies. Inside
 `tests/`, zero PHPDoc is the rule, save for the generics carve-out below. Inside `src/Internal/`,
-zero PHPDoc applies to concrete classes and collaborators, but interfaces carry PHPDoc per "When
-required", and the generics carve-out below still applies to those concrete classes. PHPStan
-errors that result from the missing annotations on the non-interface code route through
-`ignoreErrors` (see below).
+zero PHPDoc applies to concrete classes and collaborators, generics included, and only interfaces
+carry PHPDoc, per "When required". PHPStan errors that result from the missing annotations on the
+non-interface code route through `ignoreErrors` (see below).
 
 **Generics carve-out.** The prohibitions above are waived for PHPDoc that exists *purely to
 express generics* the native type system cannot: `@template`, `@extends`, `@implements`, and the
 `@param`/`@return`/`@var` tags whose sole purpose is to carry a type parameter (for example
 `Collection<TValue>`, `iterable<TValue>`, `Closure(TValue): bool`, `static<TValue>`). These tags
-are permitted wherever they are necessary for generic typing, including on **constructors**, on
-**concrete classes and collaborators inside `src/Internal/`**, and as a **bare-tag block with no
-summary line** (a summary would be the prohibited descriptive form). The waiver is strict: it
+are permitted on the public API and on test fixtures, where a consumer or a test needs the element type,
+including as a **bare-tag block with no summary line** above a class (a summary would be the prohibited
+descriptive form). They never appear on concrete classes in `src/Internal/`, nor on private or protected
+members. The waiver is strict: it
 covers only the type-parameter information. Descriptive or redundant PHPDoc (summaries, prose
 `@param`/`@return` descriptions, anything restating what the signature already says) stays
 prohibited everywhere. When the only missing annotation is non-generic (a plain iterable value
