@@ -30,10 +30,8 @@ outputting.
    `# BuildingBlocks`).
 2. License badge is the only badge. No build, coverage, Packagist, or version badges.
 3. Header is followed by an anchor-linked table of contents.
-4. Table of contents uses `*` for top-level (H2) entries, `+` indented by 4 spaces for
-   second-level (H3) entries, and `-` indented by 8 spaces for third-level (H4) entries. Every
-   heading from the document appears in the TOC, except FAQ entries: the FAQ is represented by a
-   single `* [FAQ](#faq)` line regardless of how many questions it contains.
+4. Table of contents uses `*` for the sections (H2) and `+` indented by 4 spaces for the classes under
+   "How to use" (H3). It lists nothing else: no method (H4) and no FAQ question.
 5. Sections appear in the canonical order: Overview, Installation, How to use, FAQ (optional),
    License, Contributing.
 6. FAQ exists only for important doubts and for the choice or explanation of an approach, with about
@@ -47,8 +45,8 @@ outputting.
 9. Inline comments in PHP code examples (inside Markdown files) use `#` for single-line.
    Multi-line comments use consecutive `#` lines, all aligned at the same indentation level.
    `//` and `/* */` are not used in examples.
-10. Tables are used for structured data such as constructor parameter lists, builder method
-    catalogs, or configuration options. Column layout is chosen per case.
+10. Tables hold values only: the cases of an enum, the options of an argument, the columns of a database
+    table, the fields of a log entry, comparison rules. A table never lists methods.
 11. FAQ entries use the heading format `### NN. <Question>?` with zero-padded numbering
     (`### 01.`, `### 02.`).
 12. FAQ bibliographic citations use the format
@@ -60,14 +58,16 @@ outputting.
 15. The README describes only what the library does today. It never mentions an earlier version, an
     upgrade, or a change of behavior. No `UPGRADE.md` or `CHANGELOG.md` exists. What changed in a
     release goes in its release notes.
-16. "How to use" groups the features by topic (H3) and explains every public method and option (H4),
-    as described in "How to use" below. Nothing a user can call is left without an explanation.
+16. In "How to use", every H3 is the exact name of a public class, interface, trait, or enum, and every
+    H4 is exactly one method, written `ClassName::methodName`. No topic titles, no title that joins two
+    methods, no other kind of heading. Every public method a user can call has its own H4.
 17. Each exception is explained in the method that raises it. There is no Exceptions topic.
 18. The README is succinct: it says each thing once, and links instead of repeating. No benchmark
     numbers, no complexity tables, no comparison with other libraries, no HTML anchors, and no
     justification of the design outside the FAQ.
 19. Every example was run, fragments included, and the results shown in the comments are the real ones.
-20. The last paragraph of the Overview is the link to the page of the library on the documentation site.
+20. The first word of the Overview is the name of the library, and it is the link to its page on the
+    documentation site. No other line links that page.
 
 ## README
 
@@ -76,12 +76,12 @@ outputting.
 The README follows a fixed section order:
 
 1. **Overview**. One or more paragraphs explaining the problem the library solves and its design
-   philosophy. Cross-references to related `tiny-blocks` libraries belong here. It ends with the
-   documentation link. See "Documentation link" below.
+   philosophy. Cross-references to related `tiny-blocks` libraries belong here. It opens with the
+   name of the library, linked to its page. See "Documentation link" below.
 2. **Installation**. Composer command in a code block, with no surrounding prose unless strictly
    necessary.
-3. **How to use**. One complete example of the main use, then the features grouped by topic, each
-   method explained. See "How to use" below.
+3. **How to use**. One complete example of the main use, then the public classes, each one with its
+   methods. See "How to use" below.
 4. **FAQ** (optional). Numbered questions about important doubts and about the choice or explanation
    of an approach.
 5. **License**. One-line link to the `LICENSE` file.
@@ -103,67 +103,79 @@ document.
 
 ### Documentation link
 
-The last paragraph of the Overview, right before Installation, links the page of the library on the
-documentation site. The `homepage` of `composer.json` is the same address.
+The first sentence of the Overview starts with the name of the library, as written in the title, linked
+to its page on the documentation site, and says what the library does. The `homepage` of
+`composer.json` is the same address.
 
 ```markdown
-Documentation: [tiny-blocks.github.io/<lib-name>](https://tiny-blocks.github.io/<lib-name>/)
+[Collection](https://tiny-blocks.github.io/collection/) gives arrays, iterators, and generators one immutable and
+fluent API to filter, sort, transform, group, compare, and serialize elements.
 ```
 
 ### Table of contents
 
-The table of contents is anchor-linked. Top-level (H2) entries use `*`. Second-level (H3) entries
-use `+` indented by 4 spaces. Third-level (H4) entries use `-` indented by 8 spaces. Every heading
-from the document appears, with one exception: the FAQ is represented by a single
-`* [FAQ](#faq)` line. Its questions never appear as TOC sub-entries, regardless of how many exist.
+The table of contents is anchor-linked. It lists the sections (H2) with `*` and, under "How to use", the
+classes (H3) with `+` indented by 4 spaces. Methods (H4) and the questions of the FAQ never appear.
 
 ```markdown
 * [Overview](#overview)
 * [Installation](#installation)
 * [How to use](#how-to-use)
-    + [Subtopic A](#subtopic-a)
-    + [Subtopic B](#subtopic-b)
+    + [BigDecimal](#bigdecimal)
+    + [RoundingMode](#roundingmode)
 * [FAQ](#faq)
 * [License](#license)
 * [Contributing](#contributing)
 ```
 
-Use the third level whenever the document has H4 headings. The TOC mirrors the document structure
-exactly.
-
 ### How to use
 
-The section opens with one or two sentences and one complete example of the main use, start to end.
+The section opens with one or two sentences and one complete example of the main use, start to end. Then
+come the public classes, starting with the one a reader needs first.
 
-**Each H3 is a topic**: a group of related features, named with one or two words where possible
-(`Creating`, `Reading`, `Comparing`). At most two sentences below it say what is common to the group.
+**Each H3 is a class**, interface, trait, or enum of the public API, with its exact name. When two of them
+have the same name, the last part of the namespace comes first (`Client\Request`, `Server\Request`).
+Below the title: what it is, how to construct it when the constructor is public, and what is common to
+all its methods, including an exception that all of them raise. The cases of an enum go here, in a table.
+A guide that belongs to a class, such as the order of a middleware in the pipeline, also goes here, as
+prose. A guide that crosses several classes goes in the FAQ.
 
-**Each H4 is one public method, option, or capability**, named after the method when it is one
-(`#### slice`). Two methods that only make sense together may share a heading
-(`#### first and last`). Accessors that only return a value, enum cases, and long families of similar
-options go together in one table under a single H4. In middleware libraries, each configuration
-option is an H4.
+**Each H4 is one method**, written `ClassName::methodName`, the way the PHP manual does, for static and
+instance methods alike. Two methods never share a heading, and a method is never described only in a
+table. The order is the same in every class: the methods that create, that configure or operate, that
+read, that compare, and that convert.
 
 An H4 holds, in this order, only what applies:
 
-1. One or two sentences on what it does, and when to use it if that is not obvious.
+1. One sentence that starts with a verb and says what the method does ("Returns ...", "Creates ...",
+   "Tells whether ..."). A second one says when to use it, if that is not obvious.
 2. A short example with its real result in a `#` comment. Prefer an inline fragment that uses names
    already imported by the main example.
-3. A table, when there are options or cases.
+3. A table, when an argument has options or the result has cases.
 4. The default, limit, or surprise that prevents a mistake. Use bold only when ignoring it loses data
    or opens a security hole.
-5. "Raises `Name` when ..." for every exception it raises. The full namespace appears the first time
-   that namespace is mentioned. An exception raised by a whole group is explained once, in the H3.
+5. "Raises `Name` when ..." for every exception it raises. The namespace of the exceptions is given once,
+   at the start of "How to use".
+
+A method that several classes share through an interface or a trait is explained once, under the
+interface or the trait, and each class links it. These have no heading: methods marked `@internal`,
+methods that PHP calls on its own (`__toString`, `jsonSerialize`, `getIterator`), and methods that only
+implement an interface from outside the library, such as `process` of PSR-15. Say in the H3 which
+interface the class implements.
 
 ```markdown
-### Reading
+### Collection
 
-#### first and last
+An immutable list of elements under their keys. It can be read with `foreach`.
 
-Return the first and the last element, or the given default when the collection is empty.
+#### Collection::createFromEmpty
+
+Creates an eager collection without elements.
 
 ...
 ```
+
+A link to a method shows the same name as its heading: `[Collection::filter](#collectionfilter)`.
 
 ### Code examples
 
@@ -241,9 +253,9 @@ contribute to the project.
 
 ## Structured data
 
-Tables are preferred to prose for any structured information: constructor parameter lists,
-builder method catalogs, default value tables, and configuration matrices.
-Column layout is chosen per case. No fixed column set is mandated.
+Tables are preferred to prose for structured values: enum cases, the options of an argument, default
+values, and configuration matrices. Methods are never listed in a table, because each one has its own
+heading. Column layout is chosen per case. No fixed column set is mandated.
 
 ## Required repository files
 
