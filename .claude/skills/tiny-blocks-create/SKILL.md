@@ -78,7 +78,7 @@ order the list by length, then alphabetically. Set the same list as the topics o
 3. Copy every asset to its destination (table above), substituting placeholders.
 4. Author the files this skill does **not** carry, following the rules:
    - `README.md`: follow `php-library-documentation.md` (title, license badge, TOC, the fixed
-     section order, the documentation link that closes the Overview, code-example rules).
+     section order, the documentation link that opens the Overview, code-example rules).
    - `LICENSE`: MIT, with the line `Copyright (c) <current year> Tiny Blocks`.
    - Initial `src/` and `tests/`: follow `php-library-architecture.md`,
      `php-library-code-style.md`, `php-library-modeling.md`, and `php-library-testing.md`.
