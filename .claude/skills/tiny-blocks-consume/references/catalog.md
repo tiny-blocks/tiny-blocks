@@ -43,6 +43,8 @@ and public PHPDoc under vendor/tiny-blocks/<name>/.
   the currency.
 - `tiny-blocks/outbox`: Write-side adapter for the Transactional Outbox pattern that persists domain events atomically
   with aggregate state through Doctrine DBAL.
+- `tiny-blocks/phone`: Provides an immutable phone number value object for PHP that reads, validates, formats, and masks
+  the numbers of every country, with E.164 as the value to store.
 - `tiny-blocks/time`: Models time as immutable value objects for PHP: instants, durations, periods, timezones, and
   time-of-day, all UTC-normalized.
 - `tiny-blocks/uuid`: Immutable value objects for UUIDs, one type for each version, following RFC 9562.
